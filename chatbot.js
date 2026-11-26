@@ -80,6 +80,8 @@
     return '<a href="' + href + '"' + (extra || '') + '>' + label + '</a>';
   }
   var MAIL_A = A(MAIL, 'mailto:' + MAIL);
+  var LI = 'https://www.linkedin.com/in/markandeyulu-nistala-ab4bb2152/';
+  var LI_A = A('LinkedIn', LI, ' target="_blank" rel="noopener"');
   var RES_A = A('Download Resume', RESUME, ' download="Markandeyulu_Nistala_Resume.pdf"');
 
   var ANS = {
@@ -94,21 +96,23 @@
     education: 'His education, as listed on the site (no grades or GPA are published):</p><ul><li><strong>2019</strong> — B.Tech, Mechanical Engineering, Avanthi Institute of Engineering and Technology, Visakhapatnam, Andhra Pradesh</li><li><strong>2015</strong> — Intermediate (MPC), Narayana College, Visakhapatnam, Andhra Pradesh</li><li><strong>2013</strong> — Secondary School Education, Navodaya Model School, Palakonda, Andhra Pradesh</li></ul><p>Languages: English, Telugu.',
     blog: 'Two posts are published here:</p><ul><li>' + A('How iOS Bluetooth Low Energy (BLE) Works: A CoreBluetooth Guide', BLE) + ' — roles, scanning, GATT, notifications, background modes and state restoration, plus a Combine wrapper (9 min, Oct 29, 2026).</li><li>' + A('How iOS Widgets (WidgetKit) Work: Timelines, App Groups and Interactivity', WID) + ' — timelines, reload policies, widget families, App Groups, interactive widgets with App Intents and Lock Screen widgets (8 min, Oct 29, 2026).</li></ul><p>' + A('View all posts', BLOG) + '.',
     resume: 'You can download his resume here: ' + RES_A + '. The file is saved as Markandeyulu_Nistala_Resume.pdf.',
-    contact: 'The quickest way to reach him is email: ' + MAIL_A + '. He is open to conversations about iOS development.',
-    social: 'Social profile links such as LinkedIn or a GitHub profile URL aren’t listed on this site. The published way to get in touch is email: ' + MAIL_A + '.',
-    phone: 'A phone number isn’t listed on this site. The quickest way to reach Markandeyulu is email: ' + MAIL_A + '.',
+    contact: 'You can reach him by email: ' + MAIL_A + ', or connect on ' + LI_A + '. He is open to conversations about iOS development.',
+    linkedin: 'His LinkedIn profile is ' + LI_A + '. You can also email him at ' + MAIL_A + '.',
+    social: 'His LinkedIn profile is ' + LI_A + '. A GitHub profile URL isn’t listed on this site. You can also reach him by email: ' + MAIL_A + '.',
+    phone: 'A phone number isn’t listed on this site. You can reach Markandeyulu by email: ' + MAIL_A + ', or on ' + LI_A + '.',
     ai: 'He brings AI into iOS work in two ways. On-device, he uses Core ML and Apple’s on-device frameworks for fast, private features such as classification, smart suggestions and personalisation. In the workflow, he uses AI coding assistants — Cursor, GitHub Copilot and Claude — to prototype, write tests, review code and explore APIs faster, while keeping architecture and quality decisions human.',
     where: 'His current role is at Innominds Software Pvt. Ltd. in <strong>Hyderabad</strong> (Nov 2024 – Present). He previously worked at Colour Moon Technologies Pvt. Ltd. in <strong>Visakhapatnam</strong> (Oct 2021 – Jun 2024). His studies were also in Andhra Pradesh — Visakhapatnam and Palakonda.',
     thanks: 'You’re welcome. Ask me anything else about his experience, apps, skills, blog posts, or how to get in touch.',
-    bye: 'Goodbye — feel free to open this chat again anytime. If you want to reach Markandeyulu, email ' + MAIL_A + '.',
+    bye: 'Goodbye — feel free to open this chat again anytime. If you want to reach Markandeyulu, email ' + MAIL_A + ' or connect on ' + LI_A + '.',
     name: 'His name is <strong>Markandeyulu Nistala</strong>. He’s an iOS Developer with 5 years of experience.',
     fallback: 'I’m not sure about that — I only answer from what’s published on this site, and I don’t invent details. You can ask about his experience, skills, apps, blog posts, education, resume, or how to get in touch.'
   };
 
   /* keyword / synonym / phrase intents. Higher weight = more specific. */
   var INTENTS = [
+    { id: 'linkedin', w: 13, words: ['linkedin'], phrases: ['linked in', 'linkedin profile', 'linkedin url', 'his linkedin'] },
     { id: 'phone', w: 12, words: ['cellphone', 'telephone', 'whatsapp'], phrases: ['phone number', 'contact number', 'mobile number', 'his number', 'call him', 'call you'] },
-    { id: 'social', w: 12, words: ['linkedin', 'instagram', 'facebook'], phrases: ['linked in', 'github profile', 'twitter', 'social profile', 'social media'] },
+    { id: 'social', w: 12, words: ['instagram', 'facebook'], phrases: ['github profile', 'twitter', 'social profile', 'social media'] },
     { id: 'resume', w: 10, words: ['resume', 'cv', 'curriculum'], phrases: ['download resume', 'download cv'] },
     { id: 'blog', w: 9, words: ['blog', 'article', 'articles', 'post', 'posts', 'widgetkit', 'widgets', 'widget', 'writeup', 'write-up'], phrases: ['blog post', 'your blog'] },
     { id: 'ble', w: 10, words: ['ble', 'bluetooth', 'corebluetooth', 'gatt', 'peripheral'], phrases: ['low energy', 'bluetooth low'] },
@@ -206,13 +210,14 @@
     education: ['Experience', 'Skills'],
     blog: ['BLE post', 'WidgetKit post', 'Contact'],
     resume: ['Contact', 'Experience'],
-    contact: ['Resume', 'Blog'],
-    social: ['Email / contact', 'Resume'],
-    phone: ['Email / contact', 'Resume'],
+    contact: ['LinkedIn', 'Resume', 'Blog'],
+    linkedin: ['Email / contact', 'Resume'],
+    social: ['LinkedIn', 'Email / contact', 'Resume'],
+    phone: ['Email / contact', 'LinkedIn', 'Resume'],
     ai: ['Skills', 'Experience'],
     where: ['Experience', 'Contact'],
     thanks: ['Experience', 'Contact'],
-    bye: ['Contact', 'Resume'],
+    bye: ['Contact', 'LinkedIn', 'Resume'],
     name: ['About him', 'Experience']
   };
 
@@ -234,6 +239,7 @@
       'AI work': 'How does he use AI?',
       'Education': 'Where did he study?',
       'Email / contact': 'How can I contact him?',
+      'LinkedIn': 'What is his LinkedIn?',
       'About him': 'Who is Markandeyulu Nistala?'
     };
     return map[label] || label;
