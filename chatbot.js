@@ -75,6 +75,7 @@
   var TIZ = 'https://apps.apple.com/ag/app/tizola/id1580384001';
   var HOM = 'https://apps.apple.com/in/app/homza-cart/id6469615165';
   var RIDE = 'https://apps.apple.com/in/app/foodride/id6448753702';
+  var FF = 'https://apps.apple.com/in/app/flying-flea-app/id6745692820';
 
   function A(label, href, extra) {
     return '<a href="' + href + '"' + (extra || '') + '>' + label + '</a>';
@@ -83,6 +84,7 @@
   var LI = 'https://www.linkedin.com/in/markandeyulu-nistala-ab4bb2152/';
   var LI_A = A('LinkedIn', LI, ' target="_blank" rel="noopener"');
   var RES_A = A('Download Resume', RESUME, ' download="Markandeyulu_Nistala_Resume.pdf"');
+  var FF_A = A('View on the App Store', FF, ' target="_blank" rel="noopener"');
 
   var ANS = {
     greet: 'Hi — I’m Markandeyulu’s site assistant. I can tell you about his iOS work, skills, apps and blog posts, or help you download his resume and get in touch. What would you like to know?',
@@ -91,7 +93,8 @@
     innominds: 'At <strong>Innominds Software Pvt. Ltd.</strong> in Hyderabad (Nov 2024 – Present), Markandeyulu is an iOS Application Developer on Royal Enfield’s <strong>Flying Flea</strong> app. His work includes SwiftUI, Combine and MVVM features, BLE for real-time vehicle dashboard updates, device scanning and connection management, push notifications across foreground, background and terminated states with FCM and SFMC, a centralized alert system, NWPathMonitor, Core Data notification history, SwiftLint, and Agile collaboration with backend, QA and design.',
     colour: 'At <strong>Colour Moon Technologies Pvt. Ltd.</strong> in Visakhapatnam (Oct 2021 – Jun 2024), he was an iOS Application Developer. He built production-grade iPhone and iPad apps with Swift (UIKit) and SwiftUI, used MVC and MVVM, integrated REST APIs with URLSession and Alamofire (Codable models), added Google Maps, Facebook SDK, payment gateways and push notifications, and managed certificates, provisioning, TestFlight and App Store compliance. He also worked on compatibility, performance, debugging and crash analysis.',
     ble: 'He integrates <strong>BLE (Bluetooth Low Energy)</strong> in Royal Enfield’s Flying Flea app at Innominds — for real-time vehicle dashboard updates, device scanning and connection management. You can read his guide, ' + A('How iOS Bluetooth Low Energy (BLE) Works: A CoreBluetooth Guide', BLE) + ' (about 9 min). It covers roles, scanning, GATT, notifications, background modes, state restoration, and a Combine wrapper, drawn from that Flying Flea work.',
-    apps: 'Featured project: <strong>Flying Flea</strong> — Royal Enfield Electric Connected Vehicle. Scalable iOS features in SwiftUI, Combine and MVVM, with BLE-driven real-time dashboard updates, push notifications via FCM and SFMC, a centralized alert system, network monitoring and Core Data notification history.</p><p>Three food applications are live on the App Store:</p><ul><li>' + A('Tizola', TIZ, ' target="_blank" rel="noopener"') + '</li><li>' + A('Homza Cart', HOM, ' target="_blank" rel="noopener"') + '</li><li>' + A('Food Ride', RIDE, ' target="_blank" rel="noopener"') + '</li></ul><p>The site notes 3 App Store apps and 2 companies.',
+    flyingflea: 'At <strong>Innominds Software Pvt. Ltd.</strong> in Hyderabad (Nov 2024 – Present), Markandeyulu is an iOS Application Developer on Royal Enfield’s <strong>Flying Flea</strong> app — listed on the resume as a Royal Enfield Electric Connected Vehicle project. He builds scalable, high-performance iOS features with SwiftUI, Combine and MVVM, including BLE for real-time vehicle dashboard updates, device scanning and connection management, push notifications across foreground, background and terminated states with FCM and SFMC, a centralized enum-driven alert system, network monitoring with NWPathMonitor and Combine, and Core Data persistence for notification history. The public iOS app is listed on the App Store: ' + FF_A + '.',
+    apps: 'Featured project: <strong>Royal Enfield Flying Flea — at Innominds</strong>, a Royal Enfield Electric Connected Vehicle project. Scalable iOS features in SwiftUI, Combine and MVVM, with BLE-driven real-time dashboard updates, push notifications via FCM and SFMC, a centralized alert system, network monitoring and Core Data notification history. ' + FF_A + '.</p><p>Three food applications are also live on the App Store:</p><ul><li>' + A('Tizola', TIZ, ' target="_blank" rel="noopener"') + '</li><li>' + A('Homza Cart', HOM, ' target="_blank" rel="noopener"') + '</li><li>' + A('Food Ride', RIDE, ' target="_blank" rel="noopener"') + '</li></ul><p>The site notes 3 App Store apps and 2 companies.',
     skills: 'His technical toolkit, as listed on the site:</p><ul><li><strong>Languages:</strong> Swift (the Tech Stack also shows Objective-C)</li><li><strong>Frameworks:</strong> SwiftUI, UIKit, Combine, Core Data, Core Animation</li><li><strong>Architecture:</strong> MVC, MVVM</li><li><strong>Networking:</strong> REST APIs, URLSession, Alamofire</li><li><strong>Push notifications:</strong> Firebase Cloud Messaging (FCM)</li><li><strong>Connectivity:</strong> BLE (Bluetooth Low Energy), NWPathMonitor</li><li><strong>Database:</strong> Core Data, Realm</li><li><strong>Tools &amp; practices:</strong> Xcode, Git, Jira, TestFlight, Agile, CI/CD, App Store deployment</li></ul><p>The tech sphere also includes Swift PM, CocoaPods, CoreBluetooth, Firebase, GitHub, Figma, Core ML, and AI assistants such as Cursor, GitHub Copilot, Claude and Gemini.',
     education: 'His education, as listed on the site (no grades or GPA are published):</p><ul><li><strong>2019</strong> — B.Tech, Mechanical Engineering, Avanthi Institute of Engineering and Technology, Visakhapatnam, Andhra Pradesh</li><li><strong>2015</strong> — Intermediate (MPC), Narayana College, Visakhapatnam, Andhra Pradesh</li><li><strong>2013</strong> — Secondary School Education, Navodaya Model School, Palakonda, Andhra Pradesh</li></ul><p>Languages: English, Telugu.',
     blog: 'Two posts are published here:</p><ul><li>' + A('How iOS Bluetooth Low Energy (BLE) Works: A CoreBluetooth Guide', BLE) + ' — roles, scanning, GATT, notifications, background modes and state restoration, plus a Combine wrapper (9 min, Oct 29, 2026).</li><li>' + A('How iOS Widgets (WidgetKit) Work: Timelines, App Groups and Interactivity', WID) + ' — timelines, reload policies, widget families, App Groups, interactive widgets with App Intents and Lock Screen widgets (8 min, Oct 29, 2026).</li></ul><p>' + A('View all posts', BLOG) + '.',
@@ -117,7 +120,8 @@
     { id: 'blog', w: 9, words: ['blog', 'article', 'articles', 'post', 'posts', 'widgetkit', 'widgets', 'widget', 'writeup', 'write-up'], phrases: ['blog post', 'your blog'] },
     { id: 'ble', w: 10, words: ['ble', 'bluetooth', 'corebluetooth', 'gatt', 'peripheral'], phrases: ['low energy', 'bluetooth low'] },
     { id: 'apps', w: 9, words: ['app', 'apps', 'application', 'applications', 'project', 'projects', 'tizola', 'homza', 'foodride', 'food', 'portfolio', 'appstore'], phrases: ['homza cart', 'food ride', 'app store', 'selected work'] },
-    { id: 'innominds', w: 10, words: ['innominds', 'enfield', 'flea', 'automotive', 'mobility', 'vehicle', 'dashboard'], phrases: ['royal enfield', 'flying flea', 'connected vehicle', 'current job', 'current role', 'where does he work', 'where do you work'] },
+    { id: 'flyingflea', w: 13, words: ['flea', 'enfield'], phrases: ['flying flea', 'royal enfield', 'connected vehicle', 'current project', 'featured project'] },
+    { id: 'innominds', w: 10, words: ['innominds', 'automotive', 'mobility', 'dashboard'], phrases: ['current job', 'current role', 'where does he work', 'where do you work'] },
     { id: 'colour', w: 10, words: ['colour', 'color', 'moon'], phrases: ['colour moon', 'color moon'] },
     { id: 'education', w: 9, words: ['education', 'degree', 'college', 'university', 'studied', 'study', 'btech', 'b.tech', 'school', 'avanthi', 'narayana', 'navodaya', 'mechanical', 'intermediate', 'gpa', 'grade', 'grades', 'cgpa'], phrases: ['where did he study', 'where he studied'] },
     { id: 'skills', w: 8, words: ['skill', 'skills', 'stack', 'tech', 'technology', 'technologies', 'swift', 'swiftui', 'uikit', 'combine', 'mvvm', 'mvc', 'alamofire', 'firebase', 'xcode', 'toolkit', 'framework', 'frameworks'], phrases: ['tech stack', 'technical toolkit', 'what can he do'] },
@@ -202,7 +206,8 @@
     fallback: ['Experience', 'Skills', 'Apps', 'Blog', 'Contact', 'Resume'],
     about: ['Experience', 'Apps', 'Education'],
     experience: ['Flying Flea / BLE', 'Colour Moon', 'Skills'],
-    innominds: ['BLE', 'Apps', 'Contact'],
+    flyingflea: ['BLE', 'Innominds', 'Apps'],
+    innominds: ['Flying Flea', 'BLE', 'Contact'],
     colour: ['Apps', 'Skills'],
     ble: ['Read the BLE post', 'Flying Flea', 'Skills'],
     apps: ['Flying Flea', 'Skills', 'Resume'],
@@ -231,6 +236,7 @@
       'Resume': 'How do I download his resume?',
       'Flying Flea / BLE': 'Tell me about the Flying Flea app and BLE',
       'Flying Flea': 'Tell me about the Flying Flea app',
+      'Innominds': 'Tell me about his work at Innominds',
       'Colour Moon': 'What did he do at Colour Moon?',
       'BLE': 'Tell me about his BLE work',
       'Read the BLE post': 'Tell me about the BLE blog post',

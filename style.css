@@ -109,9 +109,20 @@ h3{font-size:1.1875rem;letter-spacing:-.01em;font-weight:700}
 /* PROJECTS */
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.125rem}
 .feature{grid-column:1/-1;padding:2.125rem;background:linear-gradient(135deg,rgba(10,132,255,.20),rgba(191,90,242,.16)),var(--card)}
-.feature h3{font-size:clamp(1.75rem,4vw,2.5rem);letter-spacing:-.03em}
+.feature-head{display:flex;align-items:flex-start;gap:1.25rem;margin-bottom:0.25rem}
+.ff-mark{flex:none;display:grid;place-items:center;width:4.5rem;height:4.5rem;border-radius:1.125rem;background:linear-gradient(160deg,rgba(10,132,255,.38),rgba(191,90,242,.28));border:1px solid var(--border);box-shadow:0 0.5rem 1.5rem var(--glow)}
+.ff-svg{width:2.85rem;height:2.85rem;display:block}
+.feature h3{font-size:clamp(1.45rem,3.6vw,2.25rem);letter-spacing:-.03em;line-height:1.15;max-width:22ch}
 .feature .sub{font-size:1.0625rem;color:var(--text);opacity:.85;margin-bottom:0.75rem}
 .feature>p:not(.sub){max-width:42.5rem;margin-bottom:1.125rem}
+.org-proj{font-size:0.875rem;color:var(--teal);font-weight:600;margin-top:0.2rem}
+@media (max-width:640px){
+  .feature{padding:1.5rem}
+  .feature-head{gap:0.875rem}
+  .ff-mark{width:3.75rem;height:3.75rem;border-radius:1rem}
+  .ff-svg{width:2.35rem;height:2.35rem}
+  .feature h3{max-width:none}
+}
 .tag{display:inline-block;font-size:0.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:0.625rem}
 .food-head{grid-column:1/-1;display:flex;align-items:baseline;gap:0.875rem;margin-top:0.875rem}
 .food-head p{color:var(--muted);font-size:0.9375rem}
